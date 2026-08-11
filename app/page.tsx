@@ -1,69 +1,138 @@
-import Image from "next/image";
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { SearchBar } from "@/components/common/SearchBar";
+import { CategoryCard } from "@/components/cards/CategoryCard";
+import { RestaurantCard } from "@/components/cards/RestaurantCard";
+import { FoodCard } from "@/components/cards/FoodCard";
+import { MOCK_CATEGORIES, MOCK_RESTAURANTS, MOCK_FOODS } from "@/lib/mockData";
 
 export default function Home() {
+  const router = useRouter();
+
+  const handleSearch = (search: string, category: string, location: string) => {
+    const params = new URLSearchParams();
+    if (search) params.append("search", search);
+    if (category) params.append("category", category);
+    if (location) params.append("location", location);
+    router.push(`/restaurants?${params.toString()}`);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-16 lg:space-y-24 py-4">
+      {/* HERO SECTION */}
+      <section className="relative flex flex-col items-center text-center py-12 md:py-20 lg:py-24 rounded-3xl bg-gradient-to-b from-amber-500/10 via-orange-500/5 to-transparent border border-amber-500/10 px-4 sm:px-6">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider mb-6">
+          <span>✨ Discover 1,000+ Top Restaurants</span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-gray-900 dark:text-white tracking-tight max-w-4xl leading-tight">
+          Discover & Review The <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-600">Best Local Food</span>
+        </h1>
+
+        <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-zinc-400 max-w-2xl">
+          Explore curated local eateries, read authentic customer reviews, order your favorite dishes, and save your top spots all in one place.
+        </p>
+
+        {/* Search Bar Component */}
+        <div className="mt-8 md:mt-10 w-full flex justify-center">
+          <SearchBar onSearch={handleSearch} />
         </div>
-      </main>
+
+        {/* Quick Tags */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-gray-500 dark:text-zinc-400">
+          <span className="font-bold text-gray-700 dark:text-zinc-300">Popular Searches:</span>
+          <Link href="/restaurants?search=Pizza" className="px-3 py-1 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-full hover:border-amber-500 transition-colors">
+            🍕 Wood-Fired Pizza
+          </Link>
+          <Link href="/restaurants?search=Burger" className="px-3 py-1 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-full hover:border-amber-500 transition-colors">
+            🍔 Smash Burgers
+          </Link>
+          <Link href="/restaurants?search=Ramen" className="px-3 py-1 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-full hover:border-amber-500 transition-colors">
+            🍜 Ramen Bowls
+          </Link>
+        </div>
+      </section>
+
+      {/* CATEGORIES SECTION */}
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+              Explore Cuisines
+            </h2>
+            <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">
+              Browse your favorite flavors and popular culinary categories
+            </p>
+          </div>
+          <Link
+            href="/categories"
+            className="text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 shrink-0"
+          >
+            All Categories &rarr;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {MOCK_CATEGORIES.map((category) => (
+            <CategoryCard key={category.id} category={category} />
+          ))}
+        </div>
+      </section>
+
+      {/* POPULAR RESTAURANTS SECTION */}
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+              Featured Restaurants
+            </h2>
+            <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">
+              Top-rated local dining spots approved by food enthusiasts
+            </p>
+          </div>
+          <Link
+            href="/restaurants"
+            className="text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 shrink-0"
+          >
+            View All Restaurants &rarr;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {MOCK_RESTAURANTS.map((restaurant) => (
+            <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+          ))}
+        </div>
+      </section>
+
+      {/* POPULAR FOODS SECTION */}
+      <section className="space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+              Trending Dishes
+            </h2>
+            <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">
+              Most loved food items and customer favorites right now
+            </p>
+          </div>
+          <Link
+            href="/foods"
+            className="text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 shrink-0"
+          >
+            Browse Full Menu &rarr;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {MOCK_FOODS.map((food) => (
+            <FoodCard key={food.id} food={food} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
